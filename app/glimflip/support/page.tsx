@@ -1,12 +1,12 @@
-const title = "Gimflip Support";
-const description = "Get help with Gimflip controls, game launches and purchase restoration.";
-const url = "/gimflip/support";
+const title = "Glimflip Support";
+const description = "Get help with Glimflip controls, game launches and purchase restoration.";
+const url = "/glimflip/support";
 export const metadata = { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 
 export default function Support() {
   return <>
     <h1>Game support</h1>
-    <p>Need help with Gimflip? Email <a href="mailto:hello@debutpage.com?subject=Gimflip%20support">hello@debutpage.com</a>. Include your iPhone model, iOS version, game version and what happened. Please leave out passwords and payment details.</p>
+    <p>Need help with Glimflip? Email <a href="mailto:hello@debutpage.com?subject=Glimflip%20support">hello@debutpage.com</a>. Include your iPhone model, iOS version, game version and what happened. Please leave out passwords and payment details.</p>
     <h2>How do I play?</h2>
     <p>Tap to switch walls. Tap again in midair to change direction. Collect 12 sparks to trigger Surge. Open How to Play from the menu for a guide to power-ups and scoring.</p>
     <h2>Why can’t I retry today’s challenge?</h2>
