@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sami El-Imam — Software Engineer";
+export const alt = "Sami El-Imam, software engineer at Shoplogix";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -51,8 +51,8 @@ export default function Image() {
             marginBottom: 48,
           }}
         >
-          Computer Engineering · University of Waterloo · Full-stack systems,
-          AWS infrastructure &amp; AI/LLM engineering
+          I connect factories&apos; business systems at Shoplogix. I also built
+          Game Factory, a team of AI agents that shipped two iOS games.
         </div>
         <div
           style={{
@@ -61,7 +61,7 @@ export default function Image() {
             gap: 32,
           }}
         >
-          {["TypeScript", "React", "AWS", "Terraform", "Claude API"].map(
+          {["Python", "TypeScript", "AWS Lambda", "Terraform", "AI agents"].map(
             (tag) => (
               <div
                 key={tag}

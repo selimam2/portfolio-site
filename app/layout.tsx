@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://samielimam.com";
-const TITLE = "Sami El-Imam — Software Engineer";
+const TITLE = "Sami El-Imam | Software Engineer";
 const DESCRIPTION =
-  "Computer Engineering graduate from the University of Waterloo. Full-stack software engineer building production systems end-to-end.";
+  "Software engineer at Shoplogix, connecting factories' business systems with Python on AWS Lambda. Built Game Factory, AI agents that shipped two iOS games.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,8 +48,16 @@ const personJsonLd = {
   name: "Sami El-Imam",
   url: SITE_URL,
   jobTitle: "Software Engineer",
+  description: DESCRIPTION,
   worksFor: { "@type": "Organization", name: "Shoplogix" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Waterloo" },
+  knowsAbout: [
+    "Systems integration",
+    "AI agent pipelines",
+    "Python",
+    "TypeScript",
+    "AWS Lambda",
+  ],
   sameAs: [
     "https://github.com/selimam2",
     "https://www.linkedin.com/in/sami-el-imam-b4bb33a6/",

@@ -18,8 +18,7 @@ const tag = {
 type Project = {
   name: string;
   year: string | null;
-  url: string | null;
-  urlLabel: string | null;
+  links: { label: string; url: string }[];
   github: string | null;
   featured: boolean;
   description: string;
@@ -30,10 +29,34 @@ type Project = {
 // Ordered most recent and most AI/backend-heavy first.
 const projects: Project[] = [
   {
+    name: "Game Factory",
+    year: "2026",
+    links: [
+      { label: "Glimflip on the App Store", url: "https://apps.apple.com/app/glimflip/id6846628209" },
+      { label: "Solar Rift on the App Store", url: "https://apps.apple.com/app/solar-rift/id6847380189" },
+    ],
+    // Repo is private (github.com/selimam2/game-factory returns 404), so no link.
+    github: null,
+    featured: true,
+    description:
+      "An agent pipeline that takes a game idea to a tested build. One agent writes the spec and another builds it. An automated playtest checks the game on a simulated phone, and a QA agent fixes what fails, for up to 3 rounds.",
+    highlights: [
+      "Shipped two iOS games in December 2026: Glimflip and Solar Rift.",
+      "Each job runs on its own git branch, can resume after a crash, and leaves new features for me to accept.",
+      "Both games share an accounts and leaderboards backend on AWS Lambda and DynamoDB, set up with Terraform.",
+    ],
+    tags: [
+      { label: "AI agents", color: tag.ai },
+      { label: "Node.js", color: tag.green },
+      { label: "AWS Lambda", color: tag.orange },
+      { label: "DynamoDB", color: tag.sky },
+      { label: "Terraform", color: tag.ai },
+    ],
+  },
+  {
     name: "DebutPage",
     year: "2026",
-    url: "https://debutpage.com",
-    urlLabel: "debutpage.com",
+    links: [{ label: "debutpage.com", url: "https://debutpage.com" }],
     github: null,
     featured: true,
     description:
@@ -58,15 +81,14 @@ const projects: Project[] = [
   {
     name: "NorthShift Jobs",
     year: "2026",
-    url: "https://northshift.ca",
-    urlLabel: "northshift.ca",
+    links: [{ label: "northshift.ca", url: "https://northshift.ca" }],
     github: "https://github.com/selimam2/northshift-jobs",
     featured: true,
     description:
       "Contract nursing in rural Canada is a broken market — positions go unfilled for months while nurses scroll through outdated boards or work through expensive staffing agencies. I built NorthShift to cut out the middleman: a fully bilingual (English/French) direct-hire platform where employers post and nurses apply, with no agency taking a cut. Took it from zero to live, solo, end-to-end.",
     highlights: [
-      "Provisioned the full AWS infrastructure as code with Terraform. Launched on ECS Fargate, RDS and an ALB, then measured where the spend went and consolidated onto a single Dockerized EC2 host behind Caddy, cutting infrastructure cost from ~$104 to ~$27 per month (~74%).",
-      "Kept the move reversible: Terraform manages the VPC, EC2, ECR, S3, Route 53 and security groups, with Postgres backed up to S3. The trade-offs (single point of failure, vertical scaling, brief-downtime deploys) were a deliberate call for a pre-revenue product.",
+      "Provisioned the full AWS infrastructure as code with Terraform. Launched on ECS Fargate, RDS and an ALB, then measured where the spend went and consolidated onto a single Dockerized EC2 host behind Caddy, cutting infrastructure cost by over 70%.",
+      "Kept the move reversible: Terraform manages the VPC, EC2, ECR, S3, Route 53 and security groups. The trade-offs (single point of failure, vertical scaling, brief-downtime deploys) were a deliberate call for a pre-revenue product.",
       "Automated Stripe billing — checkout sessions, webhook handling, trial periods, and tier-based feature gating integrated with role-based JWT auth across three permission levels.",
     ],
     tags: [
@@ -84,8 +106,7 @@ const projects: Project[] = [
   {
     name: "TongueTip",
     year: "May – Aug 2024",
-    url: null,
-    urlLabel: null,
+    links: [],
     // Repo is private (github.com/selimam2/ToungeTip returns 404), so no link.
     github: null,
     featured: false,
@@ -132,19 +153,20 @@ export default function Projects() {
                   </>
                 )}
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                {project.url && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {project.links.map((link) => (
                   <a
-                    href={project.url}
+                    key={link.url}
+                    href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors duration-150"
                   >
-                    {project.urlLabel}
+                    {link.label}
                     <ArrowUpRight size={12} aria-hidden="true" />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
-                )}
+                ))}
                 {project.github && (
                   <a
                     href={project.github}
