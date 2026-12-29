@@ -9,10 +9,10 @@ const jobs = [
         bullets: [
           "Designed and delivered the serverless replacement for our legacy Lua (Iguana) integration platform: 5+ scripts became 3 Python services on AWS Lambda, with the automated tests, CI/CD, structured logging and code review it lacked.",
           "Built idempotency, retry and validation logic for duplicate, dropped and malformed ERP messages.",
-          "Built 3 ERP integrations and have maintained 20+ in production (7+ live today) on Iguana, automating bidirectional work order and production data exchange between customer systems and the Shoplogix platform.",
+          "Built 3 ERP integrations and have maintained 20+ in production, automating bidirectional work order and production data exchange between customer systems and the Shoplogix platform. 3 run on AWS Lambda today.",
           "Primary dev contact for 5+ enterprise accounts across textile, automotive, and confectionery verticals, supporting onboarding and ongoing reliability.",
           "Scope and estimate customer-funded feature requests, and work with Sales, Professional Services and leadership on the quote.",
-          "Use AI-assisted development to quickly understand legacy Lua and third-party integration code, speeding up diagnosis of live failures across the 20+ integrations I have maintained (7+ live today).",
+          "Use AI-assisted development to quickly understand legacy Lua and third-party integration code, speeding up diagnosis of live failures across the 20+ integrations I have maintained.",
         ],
       },
       {
